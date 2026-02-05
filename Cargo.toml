@@ -1,0 +1,42 @@
+[workspace]
+resolver = "2"
+
+members = [
+    "exokernel",
+    "lib/core",
+    "lib/alloc",
+    "lib/sched",
+    "lib/caps",
+    "lib/objstore",
+    "lib/wasm",
+    "lib/prana",
+    "shell",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["ParyantaOS Team"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/paryantaos/paryantaos"
+
+[workspace.dependencies]
+# Internal crates (lib-* naming)
+lib-core = { path = "lib/core" }
+lib-alloc = { path = "lib/alloc" }
+lib-sched = { path = "lib/sched" }
+lib-caps = { path = "lib/caps" }
+lib-objstore = { path = "lib/objstore" }
+lib-wasm = { path = "lib/wasm" }
+lib-prana = { path = "lib/prana" }
+
+# External crates (no_std compatible)
+spin = "0.9"              # Spinlock for no_std
+lazy_static = { version = "1.4", features = ["spin_no_std"] }
+bitflags = "2.4"          # Bit flags
+log = "0.4"               # Logging facade
+
+# x86_64 specific
+x86_64 = "0.14"           # x86_64 hardware abstractions
+uart_16550 = "0.3"        # Serial port (QEMU debugging)
+pic8259 = "0.10"          # Programmable Interrupt Controller
