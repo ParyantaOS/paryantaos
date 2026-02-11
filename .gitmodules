@@ -1,0 +1,3 @@
+[submodule "exokernel"]
+	path = exokernel
+	url = https://github.com/ParyantaOS/exokernel.git
